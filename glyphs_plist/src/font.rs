@@ -645,6 +645,10 @@ impl Font {
     pub fn get_glyph_mut(&mut self, glyphname: &str) -> Option<&mut Glyph> {
         self.glyphs.iter_mut().find(|g| g.glyphname == glyphname)
     }
+
+    pub fn glyph_order(&self) -> impl Iterator<Item = &str> {
+        self.glyphs.iter().map(|glyph| glyph.glyphname.as_str())
+    }
 }
 
 impl Glyph {
