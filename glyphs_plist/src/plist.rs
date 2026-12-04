@@ -97,7 +97,7 @@ fn numeric_ok(s: &str) -> bool {
     true
 }
 
-fn skip_ws(s: &str, mut ix: usize) -> usize {
+const fn skip_ws(s: &str, mut ix: usize) -> usize {
     while ix < s.len() && is_ascii_whitespace(s.as_bytes()[ix]) {
         ix += 1;
     }
@@ -440,7 +440,7 @@ impl<'a> Token<'a> {
         }
     }
 
-    fn expect(s: &str, ix: usize, delim: u8) -> Option<usize> {
+    const fn expect(s: &str, ix: usize, delim: u8) -> Option<usize> {
         let ix = skip_ws(s, ix);
         if ix < s.len() {
             let b = s.as_bytes()[ix];
